@@ -1,1 +1,198 @@
 
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Buzón del Nido | DUCKS</title>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Buzón del Nido">
+<meta property="og:description" content="¡Las buenas noticias también tienen alas! Envía tu felicitación.">
+<meta property="og:image" content="https://buzon-ducks.vercel.app/buzon-facebook.jpg">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(160deg,#031b12,#07512e,#02150d);
+color:white;
+min-height:100vh;
+}
+main{
+max-width:500px;
+margin:auto;
+padding:20px;
+}
+header{text-align:center;padding:15px 0}
+.logo{
+width:180px;
+max-height:180px;
+object-fit:contain;
+}
+h1{color:#ffe524;font-size:30px;margin:10px 0}
+h2{font-size:18px;margin:8px 0}
+.lema{color:#ffe524;font-style:italic}
+form{
+background:#fff;
+color:#123c26;
+padding:20px;
+border-radius:18px;
+border-top:5px solid #ffe524;
+box-shadow:0 10px 30px #0005;
+}
+label{
+display:block;
+font-weight:bold;
+margin:15px 0 6px;
+}
+input,select,textarea{
+width:100%;
+padding:12px;
+border:1px solid #b6c8bd;
+border-radius:9px;
+font-size:16px;
+background:#f4f8f5;
+color:#123c26;
+}
+textarea{min-height:110px;resize:vertical}
+.autorizacion{
+display:flex;
+align-items:flex-start;
+gap:10px;
+font-size:13px;
+margin:20px 0;
+}
+.autorizacion input{
+width:20px;
+flex-shrink:0;
+}
+button{
+width:100%;
+padding:17px;
+background:#ffe524;
+color:#064325;
+border:0;
+border-radius:10px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+.aviso{
+background:#e9f3ed;
+padding:12px;
+border-radius:8px;
+font-size:13px;
+line-height:1.5;
+margin-top:15px;
+}
+footer{
+text-align:center;
+padding:25px 0;
+font-size:12px;
+color:#d2e5d9;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+<img src="logo-ducks.PNG" class="logo" alt="DUCKS">
+<h1>EL BUZÓN DEL NIDO</h1>
+<h2>DUCKS APODACA NORTE</h2>
+<p class="lema">¡Las buenas noticias también tienen alas!</p>
+</header>
+
+<form id="buzon">
+
+<label for="motivo">Motivo</label>
+<select id="motivo" required>
+<option value="">Selecciona el motivo</option>
+<option>🎂 Cumpleaños</option>
+<option>🏆 Campeonato</option>
+<option>🏈 Participación en torneos</option>
+<option>🎓 Logro académico</option>
+<option>🏅 Logro deportivo</option>
+<option>🎉 Felicitación especial</option>
+</select>
+
+<label for="nombre">Nombre del jugador o jugadora</label>
+<input id="nombre" required placeholder="Nombre completo">
+
+<label for="categoria">Categoría</label>
+<input id="categoria" required placeholder="Categoría del jugador">
+
+<label for="fecha">Fecha de la celebración</label>
+<input type="date" id="fecha" required>
+
+<label for="mensaje">Tu mensaje</label>
+<textarea id="mensaje" required placeholder="Escribe tu felicitación..."></textarea>
+
+<label for="remitente">Enviado por</label>
+<input id="remitente" required placeholder="Nombre de quien felicita">
+
+<div class="aviso">
+📸 Ten lista tu fotografía. Podrás adjuntarla directamente en WhatsApp después de presionar el botón de envío.
+</div>
+
+<label class="autorizacion">
+<input type="checkbox" required>
+<span>Autorizo la publicación del mensaje y fotografía en las redes sociales de DUCKS Apodaca Norte. Confirmo contar con el permiso del padre, madre o tutor cuando corresponda.</span>
+</label>
+
+<button type="submit">
+📬 ENVIAR AL NIDO
+</button>
+
+</form>
+
+<footer>
+DUCKS APODACA NORTE<br>
+💚 Una familia que vuela unida 💛
+</footer>
+
+</main>
+
+<script>
+const hoy = new Date();
+
+document.getElementById("fecha").value =
+hoy.getFullYear()+"-"+
+String(hoy.getMonth()+1).padStart(2,"0")+"-"+
+String(hoy.getDate()).padStart(2,"0");
+
+document.getElementById("buzon").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const dato=id=>document.getElementById(id).value.trim();
+
+const mensaje=[
+"📬 EL BUZÓN DEL NIDO",
+"🦆 DUCKS APODACA NORTE",
+"",
+"Motivo: "+dato("motivo"),
+"Nombre: "+dato("nombre"),
+"Categoría: "+dato("categoria"),
+"Fecha: "+dato("fecha"),
+"Mensaje: "+dato("mensaje"),
+"Enviado por: "+dato("remitente"),
+"",
+"✅ Autorización de publicación confirmada",
+"",
+"#buzonducks"
+].join("\n");
+
+window.location.href=
+"https://wa.me/528145487415?text="+
+encodeURIComponent(mensaje);
+
+});
+</script>
+
+</body>
+</html>
+
