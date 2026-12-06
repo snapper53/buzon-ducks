@@ -1,12 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Buzón del Nido | DUCKS</title>
-<meta property="og:title" content="El Buzón del Nido">
-<meta property="og:description" content="¡Las buenas noticias también tienen alas!">
-<meta property="og:image" content="https://buzon-ducks.vercel.app/buzon-facebook.jpg">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="EL BUZÓN DEL NIDO | DUCKS APODACA NORTE">
+<meta property="og:description" content="¡Las buenas noticias también tienen alas! Comparte cumpleaños, campeonatos, logros y felicitaciones con nuestra familia DUCKS.">
+<meta property="og:url" content="https://buzon-ducks.vercel.app/">
+<meta property="og:image" content="https://buzon-ducks.vercel.app/buzon-facebook.PNG">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="El Buzón del Nido. Toca aquí para enviar tu felicitación.">
 
 <style>
 *{box-sizing:border-box}
@@ -31,7 +37,11 @@ border-radius:18px;
 border-top:5px solid #ffe524;
 box-shadow:0 10px 30px #0005;
 }
-label{display:block;font-weight:bold;margin:15px 0 6px}
+label{
+display:block;
+font-weight:bold;
+margin:15px 0 6px;
+}
 input,select,textarea{
 width:100%;
 padding:12px;
@@ -49,7 +59,10 @@ gap:10px;
 font-size:13px;
 margin:20px 0;
 }
-.autorizacion input{width:20px;flex-shrink:0}
+.autorizacion input{
+width:20px;
+flex-shrink:0;
+}
 button{
 width:100%;
 padding:17px;
@@ -76,7 +89,10 @@ object-fit:contain;
 border-radius:10px;
 margin-top:10px;
 }
-.aviso{font-size:13px;line-height:1.5}
+.aviso{
+font-size:13px;
+line-height:1.5;
+}
 #compartir{
 background:#07512e;
 color:white;
@@ -90,6 +106,7 @@ color:#d2e5d9;
 }
 </style>
 </head>
+
 <body>
 <main>
 <header>
@@ -241,5 +258,6 @@ window.location.href=
 encodeURIComponent(crearMensaje());
 });
 </script>
+
 </body>
 </html>
