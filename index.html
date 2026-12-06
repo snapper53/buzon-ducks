@@ -1,14 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Buzón del Nido | DUCKS</title>
-
-<meta property="og:type" content="website">
 <meta property="og:title" content="El Buzón del Nido">
-<meta property="og:description" content="¡Las buenas noticias también tienen alas! Envía tu felicitación.">
+<meta property="og:description" content="¡Las buenas noticias también tienen alas!">
 <meta property="og:image" content="https://buzon-ducks.vercel.app/buzon-facebook.jpg">
 
 <style>
@@ -20,33 +17,21 @@ background:linear-gradient(160deg,#031b12,#07512e,#02150d);
 color:white;
 min-height:100vh;
 }
-main{
-max-width:500px;
-margin:auto;
-padding:20px;
-}
+main{max-width:500px;margin:auto;padding:20px}
 header{text-align:center;padding:15px 0}
-.logo{
-width:180px;
-max-height:180px;
-object-fit:contain;
-}
+.logo{width:180px;max-height:180px;object-fit:contain}
 h1{color:#ffe524;font-size:30px;margin:10px 0}
 h2{font-size:18px;margin:8px 0}
 .lema{color:#ffe524;font-style:italic}
 form{
-background:#fff;
+background:white;
 color:#123c26;
 padding:20px;
 border-radius:18px;
 border-top:5px solid #ffe524;
 box-shadow:0 10px 30px #0005;
 }
-label{
-display:block;
-font-weight:bold;
-margin:15px 0 6px;
-}
+label{display:block;font-weight:bold;margin:15px 0 6px}
 input,select,textarea{
 width:100%;
 padding:12px;
@@ -64,10 +49,7 @@ gap:10px;
 font-size:13px;
 margin:20px 0;
 }
-.autorizacion input{
-width:20px;
-flex-shrink:0;
-}
+.autorizacion input{width:20px;flex-shrink:0}
 button{
 width:100%;
 padding:17px;
@@ -79,13 +61,26 @@ font-size:18px;
 font-weight:bold;
 cursor:pointer;
 }
-.aviso{
-background:#e9f3ed;
-padding:12px;
-border-radius:8px;
-font-size:13px;
-line-height:1.5;
+.fotografia{
+border:2px dashed #07512e;
+border-radius:12px;
+padding:15px;
 margin-top:15px;
+text-align:center;
+background:#e9f3ed;
+}
+#vista{
+width:100%;
+max-height:350px;
+object-fit:contain;
+border-radius:10px;
+margin-top:10px;
+}
+.aviso{font-size:13px;line-height:1.5}
+#compartir{
+background:#07512e;
+color:white;
+margin-bottom:10px;
 }
 footer{
 text-align:center;
@@ -95,10 +90,8 @@ color:#d2e5d9;
 }
 </style>
 </head>
-
 <body>
 <main>
-
 <header>
 <img src="logo-ducks.PNG" class="logo" alt="DUCKS">
 <h1>EL BUZÓN DEL NIDO</h1>
@@ -134,8 +127,11 @@ color:#d2e5d9;
 <label for="remitente">Enviado por</label>
 <input id="remitente" required placeholder="Nombre de quien felicita">
 
-<div class="aviso">
-📸 Ten lista tu fotografía. Podrás adjuntarla directamente en WhatsApp después de presionar el botón de envío.
+<div class="fotografia">
+<label for="foto">📸 AGREGA TU FOTOGRAFÍA</label>
+<input type="file" id="foto" accept="image/*">
+<img id="vista" alt="Vista previa" hidden>
+<p class="aviso">Selecciona una fotografía de tu teléfono.</p>
 </div>
 
 <label class="autorizacion">
@@ -143,9 +139,19 @@ color:#d2e5d9;
 <span>Autorizo la publicación del mensaje y fotografía en las redes sociales de DUCKS Apodaca Norte. Confirmo contar con el permiso del padre, madre o tutor cuando corresponda.</span>
 </label>
 
+<button type="button" id="compartir" hidden>
+📸 COMPARTIR FOTO Y MENSAJE
+</button>
+
 <button type="submit">
 📬 ENVIAR AL NIDO
 </button>
+
+<p class="aviso">
+Para compartir la foto, selecciona WhatsApp y el contacto 81 4548 7415. También puedes enviar el mensaje y adjuntar la fotografía directamente en el chat.
+</p>
+
+<p id="estado" role="status"></p>
 
 </form>
 
@@ -153,24 +159,46 @@ color:#d2e5d9;
 DUCKS APODACA NORTE<br>
 💚 Una familia que vuela unida 💛
 </footer>
-
 </main>
 
 <script>
-const hoy = new Date();
+const hoy=new Date();
 
-document.getElementById("fecha").value =
+document.getElementById("fecha").value=
 hoy.getFullYear()+"-"+
 String(hoy.getMonth()+1).padStart(2,"0")+"-"+
 String(hoy.getDate()).padStart(2,"0");
 
-document.getElementById("buzon").addEventListener("submit",function(e){
+const formulario=document.getElementById("buzon");
+const foto=document.getElementById("foto");
+const vista=document.getElementById("vista");
+const compartir=document.getElementById("compartir");
+const estado=document.getElementById("estado");
 
-e.preventDefault();
+let urlFoto;
 
+foto.addEventListener("change",()=>{
+if(urlFoto) URL.revokeObjectURL(urlFoto);
+vista.hidden=true;
+compartir.hidden=true;
+
+const archivo=foto.files[0];
+if(!archivo)return;
+
+urlFoto=URL.createObjectURL(archivo);
+vista.src=urlFoto;
+vista.hidden=false;
+
+if(navigator.share && navigator.canShare &&
+navigator.canShare({files:[archivo]})){
+compartir.hidden=false;
+}
+});
+
+function crearMensaje(){
 const dato=id=>document.getElementById(id).value.trim();
 
-const mensaje=[
+return [
 "📬 EL BUZÓN DEL NIDO",
 "🦆 DUCKS APODACA NORTE",
 "",
@@ -185,14 +213,33 @@ const mensaje=[
 "",
 "#buzonducks"
 ].join("\n");
+}
 
+compartir.addEventListener("click",async()=>{
+if(!formulario.reportValidity())return;
+
+const archivo=foto.files[0];
+if(!archivo)return;
+
+try{
+await navigator.share({
+files:[archivo],
+text:crearMensaje()
+});
+estado.textContent="Verifica el envío al WhatsApp 81 4548 7415.";
+}catch(e){
+if(e.name!=="AbortError"){
+estado.textContent="Utiliza ENVIAR AL NIDO y adjunta la fotografía en WhatsApp.";
+}
+}
+});
+
+formulario.addEventListener("submit",e=>{
+e.preventDefault();
 window.location.href=
 "https://wa.me/528145487415?text="+
-encodeURIComponent(mensaje);
-
+encodeURIComponent(crearMensaje());
 });
 </script>
-
 </body>
 </html>
-
